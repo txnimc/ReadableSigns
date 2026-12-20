@@ -2,4 +2,4 @@
 
 ## 0.1.0
 
-- First version.
+- Text on signs, wall signs and hanging signs grows to fill the board.

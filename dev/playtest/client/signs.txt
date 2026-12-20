@@ -1,0 +1,41 @@
+# Signs with short and full text on a wall, two hanging signs above them: the shots show how far the text grows.
+hud off
+cmd time set 6000
+cmd weather clear
+[>=1.21.11] cmd gamerule advance_time false
+[<1.21.11] cmd gamerule doDaylightCycle false
+cmd gamemode creative @a
+cmd advancement grant @a everything
+cmd fill 5 -60 -3 5 -56 3 minecraft:smooth_stone
+cmd fill 4 -56 -3 4 -56 3 minecraft:smooth_stone
+
+[>=1.21.5] cmd setblock 4 -59 -2 minecraft:oak_wall_sign[facing=west]{front_text:{messages:["Hi","","",""]}}
+[>=1.21.5] cmd setblock 4 -59 -1 minecraft:spruce_wall_sign[facing=west]{front_text:{messages:["","Storage","",""]}}
+[>=1.21.5] cmd setblock 4 -59 0 minecraft:birch_wall_sign[facing=west]{front_text:{messages:["Olivia's","Base","",""]}}
+[>=1.21.5] cmd setblock 4 -59 1 minecraft:oak_wall_sign[facing=west]{front_text:{messages:["This sign has","four full lines","of text so it","stays the same"]}}
+[>=1.21.5] cmd setblock 4 -59 2 minecraft:dark_oak_wall_sign[facing=west]{front_text:{has_glowing_text:1b,color:"red",messages:["","EXIT","",""]}}
+[>=1.21.5] cmd setblock 4 -57 -1 minecraft:oak_hanging_sign[rotation=4]{front_text:{messages:["Inn","","",""]}}
+[>=1.21.5] cmd setblock 4 -57 1 minecraft:spruce_hanging_sign[rotation=4]{front_text:{has_glowing_text:1b,color:"yellow",messages:["","Black","smith",""]}}
+[>=1.21.5] cmd setblock 3 -60 3 minecraft:oak_sign[rotation=4]{front_text:{messages:["","","","Mine ->"]}}
+
+[<1.21.5] cmd setblock 4 -59 -2 minecraft:oak_wall_sign[facing=west]{front_text:{messages:['{"text":"Hi"}','{"text":""}','{"text":""}','{"text":""}']}}
+[<1.21.5] cmd setblock 4 -59 -1 minecraft:spruce_wall_sign[facing=west]{front_text:{messages:['{"text":""}','{"text":"Storage"}','{"text":""}','{"text":""}']}}
+[<1.21.5] cmd setblock 4 -59 0 minecraft:birch_wall_sign[facing=west]{front_text:{messages:['{"text":"Olivia\'s"}','{"text":"Base"}','{"text":""}','{"text":""}']}}
+[<1.21.5] cmd setblock 4 -59 1 minecraft:oak_wall_sign[facing=west]{front_text:{messages:['{"text":"This sign has"}','{"text":"four full lines"}','{"text":"of text so it"}','{"text":"stays the same"}']}}
+[<1.21.5] cmd setblock 4 -59 2 minecraft:dark_oak_wall_sign[facing=west]{front_text:{has_glowing_text:1b,color:"red",messages:['{"text":""}','{"text":"EXIT"}','{"text":""}','{"text":""}']}}
+[<1.21.5] cmd setblock 4 -57 -1 minecraft:oak_hanging_sign[rotation=4]{front_text:{messages:['{"text":"Inn"}','{"text":""}','{"text":""}','{"text":""}']}}
+[<1.21.5] cmd setblock 4 -57 1 minecraft:spruce_hanging_sign[rotation=4]{front_text:{has_glowing_text:1b,color:"yellow",messages:['{"text":""}','{"text":"Black"}','{"text":"smith"}','{"text":""}']}}
+[<1.21.5] cmd setblock 3 -60 3 minecraft:oak_sign[rotation=4]{front_text:{messages:['{"text":""}','{"text":""}','{"text":""}','{"text":"Mine ->"}']}}
+
+cmd tp @a 0.5 -60 0.5 -90 -8
+wait 60
+java mod_loaded
+check sign_placed execute if block 4 -59 0 minecraft:birch_wall_sign
+check hanging_placed execute if block 4 -57 -1 minecraft:oak_hanging_sign
+shot 01_signs
+cmd tp @a 2.2 -60 0.5 -90 -5
+wait 20
+shot 02_close
+cmd tp @a -6.5 -60 0.5 -90 -8
+wait 20
+shot 03_far
