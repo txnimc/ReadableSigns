@@ -1,5 +1,7 @@
 # Changelog
 
-## 0.1.0
+## 1.0.0
 
-- Text on signs, wall signs and hanging signs grows to fill the board.
+- First release
+- Short text on signs grows to fill the sign, glowing text too
+- Minecraft 26.4.1, 26.1.2, 1.21.1 and 1.20.1 on Fabric, NeoForge and Forge
