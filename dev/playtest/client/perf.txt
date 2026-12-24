@@ -1,0 +1,38 @@
+# What the grown text costs: a wall of 136 signs without text, then with two short words each.
+
+until chunks
+hud off
+cmd time set 6000
+cmd weather clear
+[>=1.21.11] cmd gamerule advance_time false
+[<1.21.11] cmd gamerule doDaylightCycle false
+[>=1.21.11] cmd gamerule spawn_mobs false
+[<1.21.11] cmd gamerule doMobSpawning false
+cmd gamemode creative @a
+cmd summon minecraft:marker 0 -60 0
+cmd kill @e[type=!minecraft:player]
+cmd fill 6 -60 -8 7 -53 8 minecraft:air
+cmd fill 7 -60 -8 7 -53 8 minecraft:smooth_stone
+cmd fill 6 -60 -8 6 -53 8 minecraft:oak_wall_sign[facing=west]
+cmd tp @a 0.5 -58 0.5 -90 0
+cmd gamemode spectator @a
+until calm
+perf start warmup
+wait 200
+perf stop
+perf start blank
+wait 100
+perf stop
+cmd fill 6 -60 -8 6 -53 8 minecraft:air
+[>=1.21.5] cmd fill 6 -60 -8 6 -53 8 minecraft:oak_wall_sign[facing=west]{front_text:{messages:["Hi","Base","",""]}}
+[<1.21.5] cmd fill 6 -60 -8 6 -53 8 minecraft:oak_wall_sign[facing=west]{front_text:{messages:['{"text":"Hi"}','{"text":"Base"}','{"text":""}','{"text":""}']}}
+wait 10
+until calm
+perf start text
+wait 100
+perf stop
+shot text
+cmd fill 6 -60 -8 7 -53 8 minecraft:air
+
+# limits, well clear of what a Ryzen 7 5800X with a Radeon 7800 XT needs
+budget text mod_frame <= 0.6
