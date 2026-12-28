@@ -26,6 +26,20 @@
         "targets": "all",
         "mode": "client",
         "script": "client/smoke.txt"
+      },
+      {
+        "targets": "all",
+        "mode": "client",
+        "script": "client/signs.txt",
+        "fresh": true
+      }
+    ],
+    "signs": [
+      {
+        "targets": "all",
+        "mode": "client",
+        "script": "client/signs.txt",
+        "fresh": true
       }
     ]
   }

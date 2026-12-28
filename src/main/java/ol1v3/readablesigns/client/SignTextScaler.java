@@ -6,6 +6,9 @@ import net.minecraft.util.FormattedCharSequence;
 
 /** Applies a {@link SignFit} to the pose the sign's text is about to be drawn with. */
 public final class SignTextScaler {
+    /** The game's own numbers (SignRenderer), the same for every sign before 1.20. */
+    public static final int LINE_HEIGHT = 10, MAX_WIDTH = 90;
+
     private SignTextScaler() {
     }
 
