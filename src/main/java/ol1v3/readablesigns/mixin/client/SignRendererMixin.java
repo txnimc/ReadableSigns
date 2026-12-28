@@ -1,7 +1,6 @@
 package ol1v3.readablesigns.mixin.client;
 
-//? if <26.1 {
-/*import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -18,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/^* Signs and hanging signs (which use this renderer too): the text is scaled right after the game has placed it. ^/
+/** Signs and hanging signs (which use this renderer too): the text is scaled right after the game has placed it. */
 @Mixin(SignRenderer.class)
 public abstract class SignRendererMixin {
     @Shadow @Final private Font font;
@@ -35,4 +34,3 @@ public abstract class SignRendererMixin {
         SignTextScaler.apply(poseStack, this.font, lines, lineHeight, maxWidth);
     }
 }
-*///?}
